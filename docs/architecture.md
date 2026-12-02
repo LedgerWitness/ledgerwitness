@@ -28,7 +28,7 @@ acceptance gates are in section 19; the delivery plan is in section 21.
 | Replay transports and database adapter | Design | §12.2–12.4 |
 | Go linter | **Prototype** of rule STLR003: flags wallet-backend before #753's fix, clean after it and on current Horizon and stellar-etl; STLR001 and STLR002 are designs | §13 |
 | Indexer-hardening guide | **Draft started:** 8 source-linked field rules, the participants rule and a checklist | §14, `docs/guide/` |
-| Findings | **10 new defects filed** in the .NET, PHP, Flutter, KMP, Swift and Go SDKs, each with on-chain evidence; **2 fix pull requests** (go-stellar-sdk#6063, kmp-stellar-sdk#178); 4 observations triaged | §5.4, §9.3, `docs/findings/` |
+| Findings | **10 new defects filed** in the .NET, PHP, Flutter, KMP, Swift and Go SDKs, each with on-chain evidence; **2 fix pull requests** (go-stellar-sdk#6063; kmp-stellar-sdk#178, merged); **8 fixed and released** by the maintainer and verified on the releases; 4 observations triaged | §5.4, §9.3, `docs/findings/`, `docs/evidence/fix-verification/` |
 | CI | **Implemented:** three offline jobs on every push and pull request: corpus, linter, and conformance (matrix, JS reproductions, strkeys, testnet witnesses, recorded testnet run) | §16 |
 
 ## The stack in plain English
@@ -844,14 +844,15 @@ run on the mainnet sweep sets, the corpus and the witnesses:
 | SDK | Release | How it runs | Results |
 |---|---|---|---|
 | stellar-dotnet-sdk | 17.0.0 | .NET 8 console project | FND-001; known #274, #276 |
-| stellar-php-sdk | 1.18.0 | static PHP 8 with Composer | FND-002 |
-| stellar_flutter_sdk | 3.12.0 | Dart SDK; the three Flutter-only files are removed from the vendored package, none on the XDR or hash path | FND-004; known #296, #299, #300 |
-| kmp-stellar-sdk (JVM) | 1.18.0 | JVM jars pinned by SHA-256 | FND-005 to FND-007; known #170 |
-| stellar-ios-mac-sdk | 3.16.0 | Swift 6 on Linux; CommonCrypto mapped to OpenSSL, checked against 9,249 network hashes | FND-008 to FND-010; known #83, #91 |
+| stellar-php-sdk | 1.18.0 | static PHP 8 with Composer | FND-002, fixed in 1.19.0 |
+| stellar_flutter_sdk | 3.12.0 | Dart SDK; the three Flutter-only files are removed from the vendored package, none on the XDR or hash path | FND-004, fixed in 3.13.0; known #296, #299, #300 |
+| kmp-stellar-sdk (JVM) | 1.18.0 | JVM jars pinned by SHA-256 | FND-005 to FND-007, fixed in 1.19.0; known #170 |
+| stellar-ios-mac-sdk | 3.16.0 | Swift 6 on Linux; CommonCrypto mapped to OpenSSL, checked against 9,249 network hashes | FND-008 to FND-010, fixed in 3.17.0; known #83, #91 |
 | go-stellar-sdk `txnbuild` | v0.9.0 | `TransactionFromXDR`, then rebuild | FND-003; parsing keeps the envelope, so the hash was exact on all 9,351 sweep envelopes |
 
-These checks are not yet runners under the probe contract, and they do not
-run in CI. Turning them into runners is planned work (§21).
+Each fixed release was re-run with the same checks and passes
+(`docs/evidence/fix-verification/`). These checks are not yet runners under
+the probe contract, and they do not run in CI. Turning them into runners is planned work (§21).
 
 ## 10. Divergence matrix
 
