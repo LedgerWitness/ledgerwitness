@@ -94,6 +94,11 @@ spec are versioned separately (`schema_version`, `probe_spec`).
 - Testnet witnesses (`submit-witnesses.py`, `witnesses.json`): 21 shapes
   applied on testnet and parsed by nine SDK releases
   (`docs/evidence/testnet-witnesses/`).
+- Fix verification (`docs/evidence/fix-verification/`): eight findings were
+  confirmed by the Soneso maintainer and fixed in stellar-php-sdk 1.19.0,
+  stellar_flutter_sdk 3.13.0, kmp-stellar-sdk 1.19.0 and stellar-ios-mac-sdk
+  3.17.0. Each fix was re-run on its release with the input that showed the
+  defect, and passes. Status columns in the README and the findings log.
 - Fix pull requests for two findings: stellar/go-stellar-sdk#6063
   (pool-share `RevokeSponsorship`) and Soneso/kmp-stellar-sdk#178
   (`extendTo = 0`), each with a test that fails before the fix.
